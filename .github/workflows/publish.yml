@@ -32,7 +32,7 @@ jobs:
       - name: Validate CodeArtifact endpoint
         id: repository
         env:
-          NUGET_URL: ${{ inputs.codeartifact-nuget-url }}
+          NUGET_URL: ${{ inputs.codeartifact_nuget_url }}
         shell: bash
         run: |
           set -euo pipefail
