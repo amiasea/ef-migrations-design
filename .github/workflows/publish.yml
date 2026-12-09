@@ -37,8 +37,10 @@ jobs:
         run: |
           set -euo pipefail
 
+          echo "NUGET_URL='${NUGET_URL}'"
+
           if [[ ! "$NUGET_URL" =~ ^https://[^/]+/nuget/([a-z0-9][a-z0-9-]*)/v3/index\.json$ ]]; then
-            echo "::error::Invalid CodeArtifact NuGet endpoint."
+            echo "::error::Invalid CodeArtifact NuGet endpoint. Received: '${NUGET_URL}'"
             exit 1
           fi
 
