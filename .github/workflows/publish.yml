@@ -46,7 +46,7 @@ jobs:
           KEY_VAULT_NAME: ${{ vars.INSTITUTIVE_KEY_VAULT_NAME }}
           KEY_VAULT_URI: ${{ vars.INSTITUTIVE_KEY_VAULT_URI }}
           PAT_VERSIONLESS_ID: ${{ vars.AMIASEA_GITHUB_PAT_VERSIONLESS_ID }}
-          GH_PACKAGES_URL: https://github.com{{ github.repository_owner }}/index.json
+          GH_PACKAGES_URL: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
         shell: bash
         run: |
           set -euo pipefail
