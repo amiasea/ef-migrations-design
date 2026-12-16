@@ -4,6 +4,18 @@
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+
+    <PackageId>Amiasea.EntityFrameworkCore.Migrations.Design</PackageId>
+    <Title>Amiasea EntityFrameworkCore Migrations Design</Title>
+    <Description>Amiasea EntityFrameworkCore Migrations Design</Description>
+    <Authors>Amiasea</Authors>
+    <Company>Amiasea</Company>
+    <Product>Amiasea EntityFrameworkCore Migrations Design</Product>
+    <Copyright>Copyright © Amiasea</Copyright>
+    <PackageTags>amiasea;ef;migrations;design</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/amiasea/ef-migrations-design</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>
