@@ -4,6 +4,10 @@
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <!-- This is a normal library, NOT a Roslyn component -->
+    <!-- Remove IsRoslynComponent and IncludeBuildOutput=false -->
 
     <PackageId>Amiasea.EntityFrameworkCore.Migrations.Design</PackageId>
     <Title>Amiasea EntityFrameworkCore Migrations Design</Title>
@@ -19,8 +23,24 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Data.SqlClient.Extensions.Azure" Version="7.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1" />
+  </ItemGroup>
+
+  <!-- Reference the generator project, but only for packing (not as a normal reference) -->
+  <ItemGroup>
+    <ProjectReference Include="..\Amiasea.NetStandard.Migrations.Design.SourceGenerator\Amiasea.NetStandard.Migrations.Design.SourceGenerator.csproj"
+                      ReferenceOutputAssembly="false"
+                      OutputItemType="Analyzer"
+                      SetTargetFramework="TargetFramework=netstandard2.0" />
+  </ItemGroup>
+
+  <!-- Explicitly pack the generator DLL into the analyzers folder -->
+  <ItemGroup>
+    <None Include="..\Amiasea.NetStandard.Migrations.Design.SourceGenerator\bin\$(Configuration)\netstandard2.0\Amiasea.NetStandard.Migrations.Design.SourceGenerator.dll"
+          Pack="true"
+          PackagePath="analyzers/dotnet/cs"
+          Visible="false"
+          Condition="Exists('..\Amiasea.NetStandard.Migrations.Design.SourceGenerator\bin\$(Configuration)\netstandard2.0\Amiasea.NetStandard.Migrations.Design.SourceGenerator.dll')" />
   </ItemGroup>
 
 </Project>
